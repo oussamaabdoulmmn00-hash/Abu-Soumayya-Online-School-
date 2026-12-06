@@ -64,11 +64,43 @@ footer{background:#222;color:white;text-align:center;padding:20px}
 <a href="https://wa.me/22796558830" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; font-weight:bold; text-decoration:none;">💬 WhatsApp</a>
 </body>
 </html>
-<!-- RAJISTAR DALIBAI -->
-<div style="padding:30px 15px; background:#f0f8f0; text-align:center;">
+<!-- RAJISTAR DALIBAI DA REÇU -->
+<div style="padding:30px 15px; text-align:center; background:#f0f9f0;">
 <h2>📝 Rajistar Dalibai</h2>
 <p>Cika form din nan ka tura mana a WhatsApp</p>
-<input id="suna" placeholder="Sunanka" style="width:90%; padding:12px; margin:5px; border-radius:8px; border:1px solid #ccc;"><br>
+
+<input id="suna" type="text" placeholder="Sunanka" style="width:100%; max-width:400px; padding:14px; margin:8px 0; border-radius:10px; border:1px solid #ccc;"><br>
+
+<input id="waya" type="tel" placeholder="Lambar Wayanka" style="width:100%; max-width:400px; padding:14px; margin:8px 0; border-radius:10px; border:1px solid #ccc;"><br>
+
+<select id="aji" style="width:100%; max-width:400px; padding:14px; margin:8px 0; border-radius:10px; border:1px solid #ccc;">
+<option>Qur'ani</option>
+<option>Larabci</option>
+<option>Hadisi</option>
+<option>Tauhid</option>
+<option>Fiqhu</option>
+<option>Azkar</option>
+</select><br>
+
+<div style="max-width:400px; margin:10px auto; text-align:left;">
+<label><b>Saka Hoton Reçu:</b></label><br>
+<input id="recu" type="file" accept="image/*" style="width:100%; padding:12px; background:white; border-radius:10px; border:1px solid #ccc; margin-top:5px;">
+<p style="font-size:13px; color:#666;">Ka zabi Reçu anan, idan WhatsApp ya bude sai ka sake liƙa shi a WhatsApp.</p>
+</div>
+
+<button onclick="turaRajista()" style="background:#25D366; color:white; padding:15px 30px; border:none; border-radius:10px; font-weight:bold; font-size:16px;">Tura Rajista a WhatsApp</button>
+</div>
+
+<script>
+function turaRajista(){
+var suna=document.getElementById('suna').value;
+var waya=document.getElementById('waya').value;
+var aji=document.getElementById('aji').value;
+if(suna==''||waya==''){alert('Don Allah ka cika Sunanka da Lambar Wayarka');return;}
+var msg="Assalamu Alaikum, Ina son yin Rajista%0A%0ASunana: "+suna+"%0ALambar Wayata: "+waya+"%0AAjin da nake so: "+aji+"%0A%0AZan tura Hoton Reçu a kasa.";
+window.open("https://wa.me/22796558830?text="+msg,"_blank");
+}
+</script>
 <input id="waya" placeholder="Lambar Wayanka" style="width:90%; padding:12px; margin:5px; border-radius:8px; border:1px solid #ccc;"><br>
 <select id="aji" style="width:90%; padding:12px; margin:5px; border-radius:8px;">
 <option>Qur'ani</option>
