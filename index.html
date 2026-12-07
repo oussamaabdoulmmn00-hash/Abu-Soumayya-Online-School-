@@ -4,47 +4,84 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abu Soumayya Online School</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#f8f9f5;color:#222}
-header{background:#0b6e4f;color:white;padding:20px;text-align:center}
-header h1{margin:0;font-size:28px}
-header p{margin:5px 0 0}
-.hero{padding:40px 20px;text-align:center;background:#e8f5ee}
-.hero h2{font-size:26px;color:#0b6e4f}
-.hero p{font-size:17px}
-.btn{display:inline-block;background:#0b6e4f;color:white;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:15px}
-.section{padding:30px 20px;max-width:800px;margin:auto}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.card h3{margin-top:0;color:#0b6e4f}
-footer{background:#222;color:white;text-align:center;padding:20px}
-</style>
 </head>
-<body>
+<body style="margin:0; font-family:Arial; background:#f0f2f5;">
 
-<header>
-<h1>Abu Soumayya Online School</h1>
-<p>Ilmi • Tarbiya • Kyawawan Halaye</p>
-</header>
-
-<div class="hero">
-<h2>Barka da zuwa Makarantar Abu Soumayya</h2>
-<p>Muna koyar da Al-Qur'ani, Larabci, da Ilimin Zamani ta yanar gizo, cikin sauki da inganci.</p>
-<a class="btn" href="#courses">Duba Darussan Mu</a>
+<!-- HEADER -->
+<div style="background:#0A7A42; color:white; padding:35px 15px; text-align:center;">
+<h1 style="margin:0; font-size:28px;">Abu Soumayya Online School</h1>
+<p style="margin:10px 0 0 0;">Koyon Qur'ani, Larabci da Addini a Online</p>
+<a href="#rajista" style="display:inline-block; background:white; color:#0A7A42; padding:12px 25px; border-radius:25px; text-decoration:none; font-weight:bold; margin-top:15px;">Yi Rajista Yanzu</a>
 </div>
 
-<div class="section" id="courses">
-<
-<div class="section">
+<!-- GAME DA MU -->
+<div style="padding:25px 15px; text-align:center; background:white;">
 <h2>Game Da Mu</h2>
-<p>Abu Soumayya Online School makaranta ce ta yanar gizo da aka kafa domin ba kowa damar samun ilimi mai inganci daga ko'ina yake, ba tare da wahalar tafiya ba.</p>
-</div>
-<div style="max-width:400px; margin:10px auto; text-align:left;">
-<label><b>Saka Hoton Reçu:</b></label><br>
-<input id="recu" type="file" accept="image/*" style="width:100%; padding:12px; background:white; border-radius:10px; border:1px solid #ccc; margin-top:5px;">
-<p style="font-size:13px; color:#666;">Ka zabi Reçu anan, idan WhatsApp ya bude sai ka sake liƙa shi a WhatsApp.</p>
+<p>Makaranta ce ta Online don koyar da yara da manya Qur'ani da Addini cikin sauki, daga gida.</p>
 </div>
 
-<button onclick="turaRajista()" style="background:#25D366; color:white; padding:15px 30px; border:none; border-radius:10px; font-weight:bold; font-size:16px;">Tura Rajista a WhatsApp</button>
+<!-- AJUJUWA -->
+<div style="padding:25px 15px; text-align:center;">
+<h2>📚 Ajujuwan Mu</h2>
+
+<div style="background:white; padding:20px; border-radius:15px; margin:10px auto; max-width:400px; text-align:left;">
+<h3>Aji 1 - Qur'ani</h3>
+<p>Koyon karatun Qur'ani daga farko har zuwa haddacewa.</p>
+</div>
+
+<div style="background:white; padding:20px; border-radius:15px; margin:10px auto; max-width:400px; text-align:left;">
+<h3>Aji 2 - Tajweed, Hadisi da Fiqhu</h3>
+<p>Tajweed, Hadisi, Fiqhu - Sallah, Azumi, Aure.</p>
+</div>
+
+<div style="background:white; padding:20px; border-radius:15px; margin:10px auto; max-width:400px; text-align:left;">
+<h3>Aji 3 - Azkar da Addu'o'i</h3>
+<p>Azkar na safe da yamma, Addu'o'i na yau da kullum.</p>
+</div>
+</div>
+
+<!-- KUDIN MAKARANTA -->
+<div style="padding:25px 15px; text-align:center; background:#FFF8E1;">
+<h2>💰 Kudin Makaranta</h2>
+<p style="font-size:18px;"><b>Kudin Rajista:</b> 2000f (sai sau daya)</p>
+<p style="font-size:18px;"><b>Kudin Wata:</b> 1000f kowane wata</p>
+<p style="color:#666;">Ka biya, ka dauki hoton Reçu ka tura mana a Rajista da ke kasa.</p>
+</div>
+
+<!-- RAJISTA -->
+<div id="rajista" style="padding:30px 15px; text-align:center; background:white;">
+<h2>📝 Rajistar Dalibai</h2>
+<p>Cika form din nan, ka saka Reçu, ka tura mana a WhatsApp</p>
+
+<div style="max-width:400px; margin:0 auto; background:#f9f9f9; padding:25px; border-radius:15px; text-align:left;">
+
+<label><b>Sunanka Cikakke:</b></label><br>
+<input id="suna" type="text" placeholder="Misali: Musa Ibrahim" style="width:100%; padding:14px; margin:8px 0 15px 0; border-radius:10px; border:1px solid #ccc; box-sizing:border-box;"><br>
+
+<label><b>Lambar Wayanka:</b></label><br>
+<input id="waya" type="tel" placeholder="Misali: 96 55 88 30" style="width:100%; padding:14px; margin:8px 0 15px 0; border-radius:10px; border:1px solid #ccc; box-sizing:border-box;"><br>
+
+<label><b>Wane Aji Kake So?</b></label><br>
+<select id="aji" style="width:100%; padding:14px; margin:8px 0 15px 0; border-radius:10px; border:1px solid #ccc;">
+<option>Aji 1 - Qur'ani</option>
+<option>Aji 2 - Tajweed, Hadisi da Fiqhu</option>
+<option>Aji 3 - Azkar da Addu'o'i</option>
+</select><br>
+
+<label><b>Saka Hoton Reçu na Kudin da Ka Biya:</b></label><br>
+<input id="recu" type="file" accept="image/*" style="width:100%; padding:12px; margin:8px 0; background:white; border-radius:10px; border:1px solid #ccc; box-sizing:border-box;"><br>
+<p style="font-size:13px; color:#666;">Bayan ka danna Tura, WhatsApp zai bude. Sai ka danna 📎 a WhatsApp ka liƙa Hoton Reçu ka tura zuwa +227 96 55 88 30.</p>
+
+<button onclick="turaRajista()" style="width:100%; background:#25D366; color:white; padding:15px; border:none; border-radius:10px; font-weight:bold; font-size:16px;">Tura Rajista a WhatsApp ✅</button>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:#222; color:white; padding:20px; text-align:center;">
+<p>Abu Soumayya Online School</p>
+<p>WhatsApp: +227 96 55 88 30</p>
+<p style="font-size:13px; color:#aaa;">Kudin Rajista 2000f | Kudin Wata 1000f</p>
 </div>
 
 <script>
@@ -53,46 +90,10 @@ var suna=document.getElementById('suna').value;
 var waya=document.getElementById('waya').value;
 var aji=document.getElementById('aji').value;
 if(suna==''||waya==''){alert('Don Allah ka cika Sunanka da Lambar Wayarka');return;}
-var msg="Assalamu Alaikum, Ina son yin Rajista%0A%0ASunana: "+suna+"%0ALambar Wayata: "+waya+"%0AAjin da nake so: "+aji+"%0A%0AZan tura Hoton Reçu a kasa.";
+var msg="Salam, Ina son yin Rajista a Abu Soumayya Online School%0A%0ASunana: "+suna+"%0ALambar Wayata: "+waya+"%0AAjin da nake so: "+aji+"%0AKudin Rajista: 2000f%0AKudin Wata: 1000f%0A%0AZan tura Hoton Reçu a kasa.";
 window.open("https://wa.me/22796558830?text="+msg,"_blank");
 }
-</div>
-<!-- RAJISTA DA REÇU -->
-<div style="padding:30px 15px; text-align:center; background:white;">
-<h2>📝 Rajista - Yi Rijista Anan</h2>
-<p>Cika wannan Form din, ka saka Reçu, ka tura</p>
-
-<div style="max-width:400px; margin:0 auto; text-align:left; background:#f9f9f9; padding:20px; border-radius:15px;">
-
-<label><b>Sunanka Cikakke:</b></label><br>
-<input id="suna" type="text" placeholder="Misali: Musa Ibrahim" style="width:100%; padding:12px; margin:8px 0 15px 0; border-radius:8px; border:1px solid #ccc;"><br>
-
-<label><b>Lambar Wayarka:</b></label><br>
-<input id="waya" type="tel" placeholder="Misali: 96 55 88 30" style="width:100%; padding:12px; margin:8px 0 15px 0; border-radius:8px; border:1px solid #ccc;"><br>
-
-<label><b>Wane Aji Kake So?</b></label><br>
-<select id="aji" style="width:100%; padding:12px; margin:8px 0 15px 0; border-radius:8px; border:1px solid #ccc;">
-<option>Aji 1 - Qur'ani</option>
-<option>Aji 2 - Tajweed, Hadisi da Fiqhu</option>
-<option>Aji 3 - Azkar da Addu'o'i</option>
-</select><br>
-
-<label><b>Saka Reçu na Kudin da Ka Biya:</b></label><br>
-<input id="recu" type="file" accept="image/*" style="width:100%; padding:10px; margin:8px 0 15px 0; background:white; border-radius:8px; border:1px solid #ccc;"><br>
-<p style="font-size:13px; color:#666;">Bayan ka danna Tura, WhatsApp zai bude. Sai ka liƙa Reçu din a WhatsApp ka tura.</p>
-
-<button onclick="turaRajista()" style="width:100%; background:#25D366; color:white; padding:15px; border:none; border-radius:10px; font-weight:bold; font-size:16px;">Tura Rajista Ta WhatsApp ✅</button>
-
-</div>
-</div>
-
-<script>
-function turaRajista(){
-var suna = document.getElementById('suna').value;
-var waya = document.getElementById('waya').value;
-var aji = document.getElementById('aji').value;
-if(suna=='' || waya==''){ alert('Don Allah ka cika Sunanka da Lambar Wayarka'); return; }
-var msg = "Assalamu Alaikum, Ina son yin Rajista%0A%0ASunana: " + suna + "%0ALambar Wayata: " + waya + "%0AAjin da nake so: " + aji + "%0A%0ANa saka Reçu na kudi a kasa.";
-window.open("https://wa.me/22796558830?text=" + msg, "_blank");
-}
 </script>
+
+</body>
+</html>
