@@ -22,6 +22,12 @@ button{width:100%; background:#25D366; color:white; border:none; padding:16px; b
 .file-btn{background:#ff9800 !important;}
 .dalibi-row{background:#f9f9f9; padding:12px; border-radius:10px; margin:8px 0; border-left:5px solid #ff9800;}
 .logo-btn{background:#9c27b0 !important;}
+.bude-btn{background:#0B6E2F !important; margin-top:12px;}
+.drive-btn{background:#4285F4 !important;}
+.btn-dakatar{background:#e53935 !important; padding:10px !important; font-size:14px !important; margin-top:8px;}
+.btn-bude{background:#0B6E2F !important; padding:10px !important; font-size:14px !important; margin-top:8px;}
+.btn-goge{background:#666 !important; padding:10px !important; font-size:14px !important; margin-top:8px;}
+.btn-tabbatar{background:#0B6E2F !important; padding:10px !important; font-size:14px !important; margin-top:8px;}
 </style>
 </head>
 <body>
@@ -66,10 +72,15 @@ button{width:100%; background:#25D366; color:white; border:none; padding:16px; b
 <input type="text" id="m-take" placeholder="Take na Darasi">
 <select id="m-type"><option value="texte">📝 Texte</option><option value="video">🎥 Video</option><option value="audio">🎧 Audio</option><option value="pdf">📄 PDF</option><option value="image">🖼️ Hoto</option></select>
 <textarea id="m-rubutu" rows="4" placeholder="Rubuta karatu anan..."></textarea>
+<h3 style="text-align:center;">📎 FAYIL KARAMI - Ya shiga kai tsaye</h3>
 <input type="file" id="m-file" accept="audio/*,video/*,application/pdf,image/*" style="display:none;" onchange="lodaFayil(this)">
-<button class="file-btn" onclick="document.getElementById('m-file').click()">📎 Zaɓi Audio / Video / PDF / Hoto daga Wayarka</button>
+<button class="file-btn" onclick="document.getElementById('m-file').click()">📎 Zaɓi Fayil Karami Daga Wayarka</button>
 <p id="file-status" style="text-align:center; color:#ff9800; font-weight:bold;"></p>
-<input type="text" id="m-link" placeholder="Link zai cika da kansa - ko ka liƙa Link na Drive / YouTube">
+<h3 style="text-align:center;">📁 FAYIL MAI NAUYI - Ta Google Drive</h3>
+<button class="drive-btn" onclick="window.open('https://drive.google.com/drive/u/0/my-drive','_blank')">📁 Bude Google Drive - Loda Audio Mai Nauyi</button>
+<p style="text-align:center; color:#666;">1. Ka loda Audio a Drive<br>2. Ka danna Share > Copy link<br>3. Ka liƙa Link din a kasa</p>
+<label>Liƙa Link na Drive / YouTube anan</label>
+<input type="text" id="m-link" placeholder="Liƙa Link na Drive anan">
 <button onclick="turaDarasiFirebase()" style="background:#0B6E2F;">Tura Darasi Ga Dalibai ✅</button>
 <p id="status" style="text-align:center; color:green;"></p>
 </div>
@@ -81,8 +92,7 @@ button{width:100%; background:#25D366; color:white; border:none; padding:16px; b
 <input type="password" id="admin-pass" placeholder="Password Shugaba - ASOS96">
 <button onclick="budeAdmin()">Shiga Admin</button>
 <div id="admin-panel" style="display:none;">
-<h3>📸 Canza Hoton Makaranta - SABON HANYA, BABU WAJE!</h3>
-<p style="text-align:center;">Yanzu hoton zai shiga kai tsaye, ba zai je wani site ba. Zai yi 100%.</p>
+<h3>📸 Canza Hoton Makaranta</h3>
 <input type="file" id="logo-file" accept="image/*" style="display:none;" onchange="canzaLogo(this)">
 <button class="logo-btn" onclick="document.getElementById('logo-file').click()">📸 Zaɓi Sabon Hoton Makaranta Daga Wayarka</button>
 <p id="logo-status" style="text-align:center; color:#9c27b0; font-weight:bold;"></p>
@@ -94,7 +104,15 @@ button{width:100%; background:#25D366; color:white; border:none; padding:16px; b
 <button onclick="sakaMalami()" style="background:#ff9800;">Saka Malami</button>
 <div id="list-malami"></div>
 <hr>
-<h3>👨‍🎓 Jerin Dalibai - Ka Tabbatar</h3>
+<h3>👨‍🎓 Duba Dalibai Ta Aji - Dakatar / Bude / Goge</h3>
+<p style="text-align:center;">Ka zabi Aji, zaka ga duk Daliban da suke a cikin shi, ka iya Dakatar da duk wanda kake so.</p>
+<label>Zabi Aji da zaka duba</label>
+<select id="duba-aji" onchange="lodaDalibai()">
+<option value="Duka">Duka Ajujuwa - Duka Dalibai</option>
+<option value="Aji 1">Aji 1 kadai</option>
+<option value="Aji 2">Aji 2 kadai</option>
+<option value="Aji 3">Aji 3 kadai</option>
+</select>
 <div id="list-dalibai"></div>
 </div>
 </div>
@@ -111,7 +129,7 @@ button{width:100%; background:#25D366; color:white; border:none; padding:16px; b
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, getDocs, doc, updateDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, getDocs, doc, updateDoc, setDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyBTdNHHRrPr5oFdXzAWf5E-q1Gl6-1_q-I",
   authDomain: "abu-soumayya.firebaseapp.com",
@@ -144,19 +162,13 @@ window.canzaLogo = (input)=>{
     let img = new Image();
     img.onload = async ()=>{
       let canvas = document.createElement('canvas');
-      let max = 500;
-      let w = img.width, h = img.height;
+      let max = 500; let w = img.width, h = img.height;
       if(w > max){ h = h * max / w; w = max; }
       if(h > max){ w = w * max / h; h = max; }
       canvas.width = w; canvas.height = h;
-      let ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
       let dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-      try{
-        await setDoc(doc(db, "settings", "logo"), {url: dataUrl});
-        document.getElementById('logo-makaranta').src = dataUrl;
-        st.innerText = "✅ An canza Hoton Makaranta! Kowa zai gan shi yanzu.";
-      }catch(err){ st.innerText = "❌ Bai yi ba, ka sake gwada."; }
+      try{ await setDoc(doc(db, "settings", "logo"), {url: dataUrl}); document.getElementById('logo-makaranta').src = dataUrl; st.innerText = "✅ An canza Hoton Makaranta!"; }catch(err){ st.innerText = "❌ Bai yi ba, ka sake gwada."; }
     };
     img.src = e.target.result;
   };
@@ -194,23 +206,45 @@ window.sakaMalami = async ()=>{
 window.turaRajista = async ()=>{
   let suna=document.getElementById('suna').value, waya=document.getElementById('waya').value, aji=document.getElementById('aji').value;
   if(!suna||!waya) return alert("Cika Suna da Waya");
-  await addDoc(collection(db, "dalibai"), {suna:suna, waya:waya, aji:aji, tabbatar:false, lokaci:Date.now()});
+  await addDoc(collection(db, "dalibai"), {suna:suna, waya:waya, aji:aji, tabbatar:false, dakatar:false, lokaci:Date.now()});
   document.getElementById('rajista-status').innerText = "✅ An karbi Rajistar ka, "+suna+"! Jira Shugaba ya tabbatar da kai.";
   window.open("https://wa.me/22796558830?text="+encodeURIComponent("Sabon Rajista: "+suna+" - "+waya+" - "+aji),"_blank");
 }
+// DUba DALIBAI TA AJI + DAKATAR / BUDE / GOGE
 window.lodaDalibai = ()=>{
   const q = query(collection(db, "dalibai"), orderBy("lokaci", "desc"));
   onSnapshot(q, (snap)=>{
-    let html="";
+    let ajiZa = document.getElementById('duba-aji') ? document.getElementById('duba-aji').value : "Duka";
+    let html=""; let count=0;
     snap.forEach(doc=>{ let d=doc.data(); let id=doc.id;
-      html+=`<div class='dalibi-row'><b>${d.suna}</b> - ${d.waya} - ${d.aji} - ${d.tabbatar ? "✅ An Tabbatar" : "⏳ Yana Jira"}`;
-      if(!d.tabbatar) html+=`<br><button onclick="tabbatarDalibi('${id}')" style="background:#0B6E2F; padding:10px; margin-top:8px;">✅ Tabbatar Da Wannan Dalibi</button>`;
+      if(ajiZa!="Duka" && d.aji!=ajiZa) return;
+      count++;
+      let halin = "";
+      if(d.dakatar) halin = "⛔ AN DAKATAR";
+      else if(d.tabbatar) halin = "✅ An Tabbatar";
+      else halin = "⏳ Yana Jira Tabbatarwa";
+      html+=`<div class='dalibi-row'><b>${d.suna}</b><br>📱 ${d.waya} • ${d.aji} • ${halin}`;
+      if(!d.tabbatar) html+=`<br><button class='btn-tabbatar' onclick="tabbatarDalibi('${id}')">✅ Tabbatar Da Shi</button>`;
+      if(d.tabbatar && !d.dakatar) html+=`<br><button class='btn-dakatar' onclick="dakatarDalibi('${id}', true)">⛔ Dakatar Da Wannan Dalibi</button>`;
+      if(d.dakatar) html+=`<br><button class='btn-bude' onclick="dakatarDalibi('${id}', false)">✅ Bude Masa - Ya Koma Karatu</button>`;
+      html+=`<br><button class='btn-goge' onclick="gogeDalibi('${id}')">🗑️ Goge Dalibi Daga Makaranta</button>`;
       html+=`</div>`; });
-    if(!html) html="<p>Babu dalibi tukuna.</p>";
+    if(count==0) html="<p style='text-align:center;'>Babu dalibi a wannan Aji tukuna.</p>";
+    else html = `<p style='text-align:center; font-weight:bold;'>Jimilla: ${count} Dalibi a ${ajiZa}</p>` + html;
     document.getElementById('list-dalibai').innerHTML=html;
   });
 }
 window.tabbatarDalibi = async (id)=>{ await updateDoc(doc(db, "dalibai", id), {tabbatar:true}); alert("An tabbatar da dalibi!"); }
+window.dakatarDalibi = async (id, dakatar)=>{
+  await updateDoc(doc(db, "dalibai", id), {dakatar: dakatar});
+  if(dakatar) alert("⛔ An dakatar da dalibi! Ba zai iya ganin darasi ba.");
+  else alert("✅ An bude masa! Zai iya ganin darasi yanzu.");
+}
+window.gogeDalibi = async (id)=>{
+  if(!confirm("Kana so ka goge wannan Dalibi daga makaranta gaba daya?")) return;
+  await deleteDoc(doc(db, "dalibai", id));
+  alert("An goge dalibi.");
+}
 window.dubaTabbatarwa = async ()=>{
   let waya=document.getElementById('dalibi-waya-check').value;
   if(!waya) return alert("Ka saka Lambar Waya");
@@ -218,35 +252,49 @@ window.dubaTabbatarwa = async ()=>{
   let found=null;
   snap.forEach(doc=>{ let d=doc.data(); if(d.waya.trim()==waya.trim()) found=d; });
   if(!found){ document.getElementById('tabbatar-status').innerText="❌ Ba a samu Rajistar ka ba. Ka yi Rajista da farko."; return; }
+  if(found.dakatar){ document.getElementById('tabbatar-status').innerText="⛔ An dakatar da kai daga makaranta. Ka tuntubi Shugaba."; document.getElementById('darasi-area').style.display='none'; return; }
   if(!found.tabbatar){ document.getElementById('tabbatar-status').innerText="⏳ Rajistar ka ta shiga, amma Shugaba bai tabbatar da kai ba tukuna."; return; }
   document.getElementById('tabbatar-status').innerText="✅ An tabbatar da kai, "+found.suna+"! Barka da zuwa "+found.aji;
   document.getElementById('darasi-area').style.display='block';
   ajiYanzu=found.aji; lodaDarasi();
 }
-window.lodaFayil = async (input)=>{
+window.lodaFayil = (input)=>{
   let file = input.files[0]; if(!file) return;
   let st = document.getElementById('file-status');
-  st.innerText = "Ana loda fayil... ⏳ "+file.name;
-  try{
-    let fd = new FormData(); fd.append('reqtype', 'fileupload'); fd.append('fileToUpload', file);
-    let res = await fetch('https://catbox.moe/user/api.php', {method:'POST', body: fd});
-    let link = (await res.text()).trim();
-    if(!link.startsWith('http')) throw new Error('fail');
-    document.getElementById('m-link').value = link;
-    st.innerText = "✅ An loda! Yanzu ka danna Tura Darasi.";
-    if(file.type.startsWith('audio')) document.getElementById('m-type').value='audio';
-    else if(file.type.startsWith('video')) document.getElementById('m-type').value='video';
-    else if(file.type=='application/pdf') document.getElementById('m-type').value='pdf';
-    else if(file.type.startsWith('image')) document.getElementById('m-type').value='image';
-  }catch(e){ st.innerText = "⚠️ Idan bai loda ba, ka liƙa Link na Google Drive / YouTube a akwatin kasa."; }
+  st.innerText = "Ana shirya fayil... ⏳ "+file.name;
+  if(file.size < 800*1024){
+    let reader = new FileReader();
+    reader.onload = (e)=>{
+      document.getElementById('m-link').value = e.target.result;
+      st.innerText = "✅ An shirya Fayil! Yanzu ka danna Tura Darasi.";
+      if(file.type.startsWith('audio')) document.getElementById('m-type').value='audio';
+      else if(file.type.startsWith('video')) document.getElementById('m-type').value='video';
+      else if(file.type=='application/pdf') document.getElementById('m-type').value='pdf';
+      else if(file.type.startsWith('image')) document.getElementById('m-type').value='image';
+    };
+    reader.readAsDataURL(file);
+  } else {
+    st.innerText = "⚠️ Fayil ya yi nauyi. Ka yi amfani da Google Drive a kasa.";
+  }
 }
 function lodaDarasi(){
   const q = query(collection(db, "darussa"), orderBy("lokaci", "desc"));
   onSnapshot(q, (snap)=>{
     let html=""; let akwai=false;
     snap.forEach(doc=>{ let d=doc.data(); if(d.aji!==ajiYanzu) return; akwai=true;
-      html+=`<div class='darasi'><b>${d.take||"Darasi"}</b> <small>(${d.aji} • ${d.malami||""})</small><p>${d.rubutu||""}</p>`;
-      if(d.link){ if(d.type=="video") html+=`<video controls src="${d.link}"></video><br><a href="${d.link}" target="_blank">🎥 Kalli Video</a>`; else if(d.type=="audio") html+=`<audio controls style='width:100%' src="${d.link}"></audio><br><a href="${d.link}" target="_blank">🎧 Sauke Audio</a>`; else if(d.type=="image") html+=`<img src="${d.link}">`; else if(d.type=="pdf") html+=`<a href="${d.link}" target="_blank">📄 Bude PDF</a>`; else html+=`<a href="${d.link}" target="_blank">🔗 Bude Link</a>`; }
+      let link = d.link||"";
+      let openLink = link;
+      if(link.includes('drive.google.com/file/d/')){ let id = link.split('/d/')[1].split('/')[0]; openLink = "https://drive.google.com/file/d/"+id+"/view"; }
+      html+=`<div class='darasi'><b>${d.take||"Darasi"}</b> <small>(${d.aji} • ${d.malami||""} • ${d.type||""})</small><p>${d.rubutu||""}</p>`;
+      if(link && link.length>5){
+        if(d.type=="video"){ html+=`<video controls src="${link}"></video><br><button class='bude-btn' onclick="window.open('${openLink}','_blank')">🎥 Bude Video</button>`; }
+        else if(d.type=="audio"){ if(link.startsWith('data:')){ html+=`<audio controls style='width:100%' src="${link}"></audio>`; } else { html+=`<button class='bude-btn' onclick="window.open('${openLink}','_blank')">🎧 Saurari / Sauke Audio Mai Nauyi</button><br><audio controls style='width:100%; margin-top:10px;' src="${link}"></audio>`; } }
+        else if(d.type=="image"){ html+=`<img src="${link}"><br><button class='bude-btn' onclick="window.open('${openLink}','_blank')">🖼️ Bude Hoto</button>`; }
+        else if(d.type=="pdf"){ html+=`<button class='bude-btn' onclick="window.open('${openLink}','_blank')">📄 Bude PDF</button>`; }
+        else { html+=`<button class='bude-btn' onclick="window.open('${openLink}','_blank')">🔗 Bude Darasi</button>`; }
+      } else {
+        html+=`<p style='color:#999;'>⚠️ Babu Fayil a wannan darasi.</p>`;
+      }
       html+=`</div>`; });
     if(!akwai) html="<p style='text-align:center;'>Babu karatu a wannan Aji tukuna.</p>";
     document.getElementById('list-darasi').innerHTML=html;
