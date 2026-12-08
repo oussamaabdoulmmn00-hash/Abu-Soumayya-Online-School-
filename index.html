@@ -69,7 +69,7 @@ button{width:100%; background:#25D366; color:white; border:none; padding:16px; b
 <input type="file" id="m-file" accept="audio/*,video/*,application/pdf,image/*" style="display:none;" onchange="lodaFayil(this)">
 <button class="file-btn" onclick="document.getElementById('m-file').click()">📎 Zaɓi Audio / Video / PDF / Hoto daga Wayarka</button>
 <p id="file-status" style="text-align:center; color:#ff9800; font-weight:bold;"></p>
-<input type="text" id="m-link" placeholder="Link zai cika da kansa">
+<input type="text" id="m-link" placeholder="Link zai cika da kansa - ko ka liƙa Link na Drive / YouTube">
 <button onclick="turaDarasiFirebase()" style="background:#0B6E2F;">Tura Darasi Ga Dalibai ✅</button>
 <p id="status" style="text-align:center; color:green;"></p>
 </div>
@@ -81,8 +81,8 @@ button{width:100%; background:#25D366; color:white; border:none; padding:16px; b
 <input type="password" id="admin-pass" placeholder="Password Shugaba - ASOS96">
 <button onclick="budeAdmin()">Shiga Admin</button>
 <div id="admin-panel" style="display:none;">
-<h3>📸 Canza Hoton Makaranta</h3>
-<p style="text-align:center;">Ka zabi hoton da bai fi 2MB ba - idan hoton ya yi girma, ka dauko wanda aka turo a WhatsApp (wanda ya yi karami)</p>
+<h3>📸 Canza Hoton Makaranta - SABON HANYA, BABU WAJE!</h3>
+<p style="text-align:center;">Yanzu hoton zai shiga kai tsaye, ba zai je wani site ba. Zai yi 100%.</p>
 <input type="file" id="logo-file" accept="image/*" style="display:none;" onchange="canzaLogo(this)">
 <button class="logo-btn" onclick="document.getElementById('logo-file').click()">📸 Zaɓi Sabon Hoton Makaranta Daga Wayarka</button>
 <p id="logo-status" style="text-align:center; color:#9c27b0; font-weight:bold;"></p>
@@ -135,36 +135,32 @@ async function lodaLogo(){
   }catch(e){}
 }
 lodaLogo();
-async function lodaHotoZuwaCatbox(file){
-  let fd = new FormData();
-  fd.append('reqtype', 'fileupload');
-  fd.append('fileToUpload', file);
-  let res = await fetch('https://catbox.moe/user/api.php', {method:'POST', body: fd});
-  let link = (await res.text()).trim();
-  if(!link.startsWith('http')) throw new Error('fail');
-  return link;
-}
-window.canzaLogo = async (input)=>{
+window.canzaLogo = (input)=>{
   let file = input.files[0]; if(!file) return;
   let st = document.getElementById('logo-status');
-  if(file.size > 5*1024*1024){ st.innerText = "❌ Hoton ya yi girma sosai! Ka zabi wani karami, ko wanda aka turo a WhatsApp."; return; }
-  st.innerText = "Ana loda hoton... ⏳ Kada ka rufe shafin - "+file.name;
-  try{
-    let link = await lodaHotoZuwaCatbox(file);
-    await setDoc(doc(db, "settings", "logo"), {url: link});
-    document.getElementById('logo-makaranta').src = link;
-    st.innerText = "✅ An canza Hoton Makaranta! Kowa zai gan shi yanzu.";
-  }catch(e){
-    // Gwada hanya ta 2
-    try{
-      let fd = new FormData(); fd.append('file', file);
-      let res = await fetch('https://0x0.st', {method:'POST', body: fd});
-      let link = (await res.text()).trim();
-      await setDoc(doc(db, "settings", "logo"), {url: link});
-      document.getElementById('logo-makaranta').src = link;
-      st.innerText = "✅ An canza Hoton Makaranta!";
-    }catch(e2){ st.innerText = "❌ Bai loda ba. Ka gwada hoton karami ko ka sake gwada da 4G."; }
-  }
+  st.innerText = "Ana shirya hoton... ⏳";
+  let reader = new FileReader();
+  reader.onload = async (e)=>{
+    let img = new Image();
+    img.onload = async ()=>{
+      let canvas = document.createElement('canvas');
+      let max = 500;
+      let w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      if(h > max){ w = w * max / h; h = max; }
+      canvas.width = w; canvas.height = h;
+      let ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      let dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      try{
+        await setDoc(doc(db, "settings", "logo"), {url: dataUrl});
+        document.getElementById('logo-makaranta').src = dataUrl;
+        st.innerText = "✅ An canza Hoton Makaranta! Kowa zai gan shi yanzu.";
+      }catch(err){ st.innerText = "❌ Bai yi ba, ka sake gwada."; }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 window.budeAdmin = ()=>{ if(document.getElementById('admin-pass').value!="ASOS96"){ alert("Password ba daidai ba"); return; } document.getElementById('admin-panel').style.display='block'; lodaDalibai(); lodaMalamai(); }
 async function lodaMalamai(){
@@ -232,14 +228,17 @@ window.lodaFayil = async (input)=>{
   let st = document.getElementById('file-status');
   st.innerText = "Ana loda fayil... ⏳ "+file.name;
   try{
-    let link = await lodaHotoZuwaCatbox(file);
+    let fd = new FormData(); fd.append('reqtype', 'fileupload'); fd.append('fileToUpload', file);
+    let res = await fetch('https://catbox.moe/user/api.php', {method:'POST', body: fd});
+    let link = (await res.text()).trim();
+    if(!link.startsWith('http')) throw new Error('fail');
     document.getElementById('m-link').value = link;
     st.innerText = "✅ An loda! Yanzu ka danna Tura Darasi.";
     if(file.type.startsWith('audio')) document.getElementById('m-type').value='audio';
     else if(file.type.startsWith('video')) document.getElementById('m-type').value='video';
     else if(file.type=='application/pdf') document.getElementById('m-type').value='pdf';
     else if(file.type.startsWith('image')) document.getElementById('m-type').value='image';
-  }catch(e){ st.innerText = "❌ Bai loda ba, ka sake gwada da karamin fayil."; }
+  }catch(e){ st.innerText = "⚠️ Idan bai loda ba, ka liƙa Link na Google Drive / YouTube a akwatin kasa."; }
 }
 function lodaDarasi(){
   const q = query(collection(db, "darussa"), orderBy("lokaci", "desc"));
@@ -261,4 +260,4 @@ window.turaDarasiFirebase = async ()=>{
 }
 </script>
 </body>
-  </html>
+</html>
