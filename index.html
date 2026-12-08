@@ -133,7 +133,6 @@ let malamiYanzu = "";
 let malamaiList = [];
 window.showTab = (t)=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); document.getElementById('tab-'+t).classList.add('active'); }
 window.zabiAji = (aji, btn)=>{ ajiYanzu = aji; document.querySelectorAll('.btn-aji').forEach(x=>x.classList.remove('active')); if(btn) btn.classList.add('active'); lodaDarasi(); }
-// LODA LOGO
 async function lodaLogo(){
   try{
     const d = await getDoc(doc(db, "settings", "logo"));
@@ -251,4 +250,4 @@ window.turaDarasiFirebase = async ()=>{
 }
 </script>
 </body>
-</html>
+  </html>
