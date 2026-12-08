@@ -38,6 +38,20 @@ button{width:100%; background:#25D366; color:white; border:none; padding:16px; b
 .biya-num{color:#0B6E2F; font-size:18px;}
 .date-box{background:#e3f2fd; padding:10px; border-radius:10px; margin:8px 0; font-size:14px; border-left:5px solid #2196F3;}
 </style>
+<script>
+function showTab(t){
+  var tabs = document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){ tabs[i].classList.remove('active'); }
+  document.getElementById('tab-'+t).classList.add('active');
+  window.scrollTo(0,0);
+}
+function zabiAjiSimple(aji, btn){
+  var btns = document.querySelectorAll('.btn-aji');
+  for(var i=0;i<btns.length;i++){ btns[i].classList.remove('active'); }
+  if(btn) btn.classList.add('active');
+  if(window.zabiAjiReal) window.zabiAjiReal(aji);
+}
+</script>
 </head>
 <body>
 <div class="header">
@@ -64,9 +78,9 @@ Bayan haka, kudin wata 1000f - kowane wata sai ka biya, idan bai yi ba an dakata
 <button onclick="dubaTabbatarwa()" style="background:#0B6E2F;">Duba Ko An Tabbatar Da Ni ✅</button>
 <p id="tabbatar-status" style="text-align:center; font-weight:bold;"></p>
 <div id="darasi-area" style="display:none;">
-<button class="btn-aji active" onclick="zabiAji('Aji 1',this)">Aji 1</button>
-<button class="btn-aji" onclick="zabiAji('Aji 2',this)">Aji 2</button>
-<button class="btn-aji" onclick="zabiAji('Aji 3',this)">Aji 3</button>
+<button class="btn-aji active" onclick="zabiAjiSimple('Aji 1',this)">Aji 1</button>
+<button class="btn-aji" onclick="zabiAjiSimple('Aji 2',this)">Aji 2</button>
+<button class="btn-aji" onclick="zabiAjiSimple('Aji 3',this)">Aji 3</button>
 <div id="list-darasi"><p style="text-align:center;">Ana loda karatu... ⏳</p></div>
 </div>
 </div>
@@ -125,7 +139,7 @@ Bayan haka, kudin wata 1000f - kowane wata sai ka biya, idan bai yi ba an dakata
 <div id="list-malami"></div>
 <hr>
 <h3>👨‍🎓 Duba Dalibai + Date + Wata + Reçu</h3>
-<p style="text-align:center;">Kowane Dalibi zaka ga: <b>Date da ya yi Rajista, Date da ya biya, Date da Watan sa zai kare</b>. Idan Wata ya kare bai biya ba, an dakatar da shi.</p>
+<p style="text-align:center;">Kowane Dalibi zaka ga: <b>Date da ya yi Rajista, Date da ya biya, Date da Watan sa zai kare</b>.</p>
 <label>Zabi Aji da zaka duba</label>
 <select id="duba-aji" onchange="lodaDalibai()">
 <option value="Duka">Duka Ajujuwa</option>
@@ -169,7 +183,7 @@ Bayan haka, kudin wata 1000f - kowane wata sai ka biya, idan bai yi ba an dakata
 </select>
 <h3 style="text-align:center;">🧾 Hoton Reçu na Biya</h3>
 <p style="text-align:center; color:#666;">Idan Kyuta ne, ba sai ka saka Reçu ba.<br>Idan ka biya, DOLE ka saka hoton Reçu.</p>
-<input type="file" id="recu-file" accept="image/*" style="display:none;" onchange="zaɓiRecu(this)">
+<input type="file" id="recu-file" accept="image/*" style="display:none;" onchange="zabiRecu(this)">
 <button class="file-btn" onclick="document.getElementById('recu-file').click()">🧾 Zaɓi Hoton Reçu Daga Wayarka</button>
 <p id="recu-status" style="text-align:center; color:#ff9800; font-weight:bold;"></p>
 <img id="recu-preview" style="width:100%; border-radius:10px; display:none;">
@@ -216,8 +230,7 @@ async function dubaKyuta(){
   }catch(e){}
 }
 dubaKyuta();
-window.showTab = (t)=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); document.getElementById('tab-'+t).classList.add('active'); }
-window.zabiAji = (aji, btn)=>{ ajiYanzu = aji; document.querySelectorAll('.btn-aji').forEach(x=>x.classList.remove('active')); if(btn) btn.classList.add('active'); lodaDarasi(); }
+window.zabiAjiReal = (aji)=>{ ajiYanzu = aji; lodaDarasi(); };
 async function lodaLogo(){
   try{
     const d = await getDoc(doc(db, "settings", "logo"));
@@ -293,7 +306,7 @@ window.budeKyuta = async ()=>{
   document.getElementById('kyuta-status').innerText = "✅ An bude Kyuta.";
   alert("✅ An bude Kyuta.");
 }
-window.zaɓiRecu = (input)=>{
+window.zabiRecu = (input)=>{
   let file = input.files[0]; if(!file) return;
   let st = document.getElementById('recu-status');
   st.innerText = "Ana shirya hoton Reçu... ⏳";
@@ -329,8 +342,7 @@ window.turaRajista = async ()=>{
   let foundId = null; let foundData = null;
   snap.forEach(doc=>{ let d=doc.data(); if(d.waya.trim()==waya.trim()){ foundId = doc.id; foundData = d; } });
   if(foundId){
-    // SAKE RAJISTA - A kiyaye Date na farko, amma a saka sabon Reçu
     await updateDoc(doc(db, "dalibai", foundId), {suna:suna, aji:aji, recu: recuDataUrl || "", hanyarBiya:hanyarBiya, biya:false, tabbatar:false, dakatar:false, lokaci:Date.now(), sakeRajista:true, rajistaDate: foundData.rajistaDate || foundData.lokaci || Date.now()});
     document.getElementById('rajista-status').innerText = "✅ An karbi Sake Rajistar ka, "+suna+"! Ka tura Reçu ta "+hanyarBiya+", jira Shugaba ya gani ya tabbatar da kai.";
   } else {
-    await addDoc(collection(db, "dalibai"), {suna:suna, waya:waya, aji:aji, tabbatar:false, dakatar:false, biya:false, recu: recuDataUrl || "", hanyarBiya:hanyarBiya, lokaci:
+    await addDoc(collection(db, "dalibai"), {suna:suna, w
