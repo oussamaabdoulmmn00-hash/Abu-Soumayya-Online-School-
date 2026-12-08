@@ -5,344 +5,201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abu Soumayya Online School</title>
 <style>
-body{font-family:Arial; background:#f0f2f5; margin:0;}
-.header{background:#0B6E2F; color:white; text-align:center; padding:25px 15px;}
-.header img{width:160px; height:160px; border-radius:50%; background:white; object-fit:cover; border:4px solid white;}
-.box{background:white; margin:15px; padding:20px; border-radius:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1);}
-h2{color:#0B6E2F; text-align:center;}
-input, select, textarea{width:100%; padding:14px; margin:8px 0 15px 0; border-radius:10px; border:1px solid #ccc; box-sizing:border-box; font-size:16px;}
-button{width:100%; background:#25D366; color:white; border:none; padding:16px; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer; margin:5px 0;}
-.kudi{background:#e8f5e9; padding:15px; border-radius:10px; text-align:center;}
-.darasi{background:#f9f9f9; padding:15px; border-radius:12px; margin:12px 0; border-left:5px solid #0B6E2F;}
-.darasi img, .darasi video{width:100%; border-radius:10px; margin-top:10px;}
-.btn-aji{background:white; color:#0B6E2F; border:2px solid #0B6E2F;}
-.btn-aji.active{background:#0B6E2F; color:white;}
-.nav{display:flex; gap:5px; margin:15px;} .nav button{flex:1; background:#0B6E2F; padding:12px; font-size:14px;}
-.tab{display:none;} .tab.active{display:block;}
-.file-btn{background:#ff9800 !important;}
-.dalibi-row{background:#f9f9f9; padding:12px; border-radius:10px; margin:8px 0; border-left:5px solid #ff9800;}
-.logo-btn{background:#9c27b0 !important;}
-.bude-btn{background:#0B6E2F !important; margin-top:12px;}
-.drive-btn{background:#4285F4 !important;}
-.btn-dakatar{background:#e53935 !important; padding:10px !important; font-size:14px !important; margin-top:8px;}
-.btn-bude{background:#0B6E2F !important; padding:10px !important; font-size:14px !important; margin-top:8px;}
-.btn-goge{background:#666 !important; padding:10px !important; font-size:14px !important; margin-top:8px;}
-.btn-tabbatar{background:#0B6E2F !important; padding:10px !important; font-size:14px !important; margin-top:8px;}
-.btn-biya{background:#ff9800 !important; padding:10px !important; font-size:14px !important; margin-top:8px;}
-.btn-kare{background:#e53935 !important; font-size:18px !important; padding:18px !important;}
-.btn-bude-kyuta{background:#0B6E2F !important; font-size:16px !important;}
-.kyuta-box{background:#fff3cd; padding:15px; border-radius:10px; text-align:center; border:2px dashed #ff9800; margin:10px 0;}
-.recu-img{width:100%; border-radius:10px; border:2px solid #ff9800; margin:8px 0;}
-.biya-box{background:#e8f5e9; padding:15px; border-radius:12px; border:2px solid #0B6E2F; margin:10px 0;}
-.biya-row{display:flex; justify-content:space-between; background:white; padding:12px; border-radius:10px; margin:6px 0; font-weight:bold; border-left:5px solid #0B6E2F;}
-.biya-num{color:#0B6E2F; font-size:18px;}
-.date-box{background:#e3f2fd; padding:10px; border-radius:10px; margin:8px 0; font-size:14px; border-left:5px solid #2196F3;}
+body{font-family:Arial;background:#f0f2f5;margin:0}
+.header{background:#0B6E2F;color:white;text-align:center;padding:25px 15px}
+.header img{width:140px;height:140px;border-radius:50%;background:white;object-fit:cover;border:4px solid white}
+.box{background:white;margin:15px;padding:20px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+h2{color:#0B6E2F;text-align:center}
+input,select,textarea{width:100%;padding:14px;margin:8px 0 15px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box;font-size:16px}
+button{width:100%;background:#25D366;color:white;border:none;padding:16px;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer;margin:5px 0}
+.nav{display:flex;gap:5px;margin:15px}.nav button{flex:1;background:#0B6E2F;padding:12px;font-size:14px}
+.tab{display:none}.tab.active{display:block}
+.kudi{background:#e8f5e9;padding:15px;border-radius:10px;text-align:center}
+.biya-box{background:#e8f5e9;padding:15px;border-radius:12px;border:2px solid #0B6E2F;margin:10px 0}
+.biya-row{display:flex;justify-content:space-between;background:white;padding:12px;border-radius:10px;margin:6px 0;font-weight:bold;border-left:5px solid #0B6E2F}
+.biya-num{color:#0B6E2F;font-size:18px}
+.darasi{background:#f9f9f9;padding:15px;border-radius:12px;margin:12px 0;border-left:5px solid #0B6E2F}
+.dalibi-row{background:#f9f9f9;padding:12px;border-radius:10px;margin:8px 0;border-left:5px solid #ff9800}
 </style>
-<script>
-function showTab(t){
-  var tabs = document.querySelectorAll('.tab');
-  for(var i=0;i<tabs.length;i++){ tabs[i].classList.remove('active'); }
-  document.getElementById('tab-'+t).classList.add('active');
-  window.scrollTo(0,0);
-}
-function zabiAjiSimple(aji, btn){
-  var btns = document.querySelectorAll('.btn-aji');
-  for(var i=0;i<btns.length;i++){ btns[i].classList.remove('active'); }
-  if(btn) btn.classList.add('active');
-  if(window.zabiAjiReal) window.zabiAjiReal(aji);
-}
-</script>
 </head>
 <body>
 <div class="header">
-<img id="logo-makaranta" src="logo.png">
+<img src="logo.png" alt="Logo">
 <h1>📚 Abu Soumayya Online School</h1>
 <p>ILIMI - TARBIYA - NASARA | Zinder, Niger</p>
 </div>
+
 <div class="nav">
 <button onclick="showTab('dalibi')">📖 Dalibi</button>
 <button onclick="showTab('malami')">👨‍🏫 Malami</button>
 <button onclick="showTab('shugaba')">🔐 Shugaba</button>
 <button onclick="showTab('rajista')">📝 Rajista / Biya</button>
 </div>
+
 <div id="tab-dalibi" class="tab active">
-<div class="box">
-<h2>📖 Darussanmu</h2>
-<div class="kyuta-box" id="kyuta-info">
-<b>🎁 KARATU WATA GUDA KYUTA!</b><br>
-Daga <b>10 Décembre 2026</b> zuwa <b>10 Janvier 2027</b><br>
-Bayan haka, kudin wata 1000f - kowane wata sai ka biya, idan bai yi ba an dakatar da kai.
+<div class="box"><h2>📖 Darussanmu</h2>
+<p style="text-align:center">Ka saka Sunanka da ka yi Rajista da shi</p>
+<input type="text" id="dalibi-suna-check" placeholder="Cikakken Sunanka">
+<button onclick="dubaDalibi()" style="background:#0B6E2F">Duba Darasi Na ✅</button>
+<p id="dalibi-status" style="text-align:center;font-weight:bold"></p>
+<div id="darasi-area" style="display:none">
+<button onclick="zabiAji('Aji 1',this)">Aji 1</button>
+<button onclick="zabiAji('Aji 2',this)">Aji 2</button>
+<button onclick="zabiAji('Aji 3',this)">Aji 3</button>
+<div id="list-darasi"></div>
+</div></div>
 </div>
-<p style="text-align:center;">Ka saka Lambar Waya da ka yi Rajista da ita</p>
-<input type="tel" id="dalibi-waya-check" placeholder="Lambar Waya">
-<button onclick="dubaTabbatarwa()" style="background:#0B6E2F;">Duba Ko An Tabbatar Da Ni ✅</button>
-<p id="tabbatar-status" style="text-align:center; font-weight:bold;"></p>
-<div id="darasi-area" style="display:none;">
-<button class="btn-aji active" onclick="zabiAjiSimple('Aji 1',this)">Aji 1</button>
-<button class="btn-aji" onclick="zabiAjiSimple('Aji 2',this)">Aji 2</button>
-<button class="btn-aji" onclick="zabiAjiSimple('Aji 3',this)">Aji 3</button>
-<div id="list-darasi"><p style="text-align:center;">Ana loda karatu... ⏳</p></div>
-</div>
-</div>
-</div>
+
 <div id="tab-malami" class="tab">
-<div class="box">
-<h2>👨‍🏫 Shiga Malami</h2>
+<div class="box"><h2>👨‍🏫 Shiga Malami</h2>
 <label>Zabi Sunanka</label>
 <select id="malami-login-suna"></select>
 <label>Password naka</label>
 <input type="password" id="malami-login-pass" placeholder="Password da Shugaba ya baka">
 <button onclick="budeMalami()">Shiga Kamar Malami ✅</button>
-<div id="malami-panel" style="display:none;">
-<h3>📤 Tura Sabon Darasi</h3>
-<p id="malami-suna-show" style="text-align:center; font-weight:bold; color:#0B6E2F;"></p>
+<div id="malami-panel" style="display:none">
+<p id="malami-suna-show" style="text-align:center;font-weight:bold;color:#0B6E2F"></p>
 <select id="m-aji"><option>Aji 1</option><option>Aji 2</option><option>Aji 3</option></select>
 <input type="text" id="m-take" placeholder="Take na Darasi">
 <select id="m-type"><option value="texte">📝 Texte</option><option value="video">🎥 Video</option><option value="audio">🎧 Audio</option><option value="pdf">📄 PDF</option><option value="image">🖼️ Hoto</option></select>
 <textarea id="m-rubutu" rows="4" placeholder="Rubuta karatu anan..."></textarea>
-<h3 style="text-align:center;">📎 FAYIL KARAMI - Ya shiga kai tsaye</h3>
-<input type="file" id="m-file" accept="audio/*,video/*,application/pdf,image/*" style="display:none;" onchange="lodaFayil(this)">
-<button class="file-btn" onclick="document.getElementById('m-file').click()">📎 Zaɓi Fayil Karami Daga Wayarka</button>
-<p id="file-status" style="text-align:center; color:#ff9800; font-weight:bold;"></p>
-<h3 style="text-align:center;">📁 FAYIL MAI NAUYI - Ta Google Drive</h3>
-<button class="drive-btn" onclick="window.open('https://drive.google.com/drive/u/0/my-drive','_blank')">📁 Bude Google Drive - Loda Audio / Video Mai Nauyi</button>
-<p style="text-align:center; color:#666;">1. Ka loda Fayil a Drive<br>2. Ka danna Share > Copy link<br>3. Ka liƙa Link din a kasa</p>
-<label>Liƙa Link na Drive anan</label>
-<input type="text" id="m-link" placeholder="Liƙa Link na Drive anan">
-<button onclick="turaDarasiFirebase()" style="background:#0B6E2F;">Tura Darasi Ga Dalibai ✅</button>
-<p id="status" style="text-align:center; color:green;"></p>
+<input type="text" id="m-link" placeholder="Liƙa Link na Drive / Video anan (idan akwai)">
+<button onclick="turaDarasi()" style="background:#0B6E2F">Tura Darasi Ga Dalibai ✅</button>
+<p id="status" style="text-align:center;color:green"></p>
+</div></div>
 </div>
-</div>
-</div>
+
 <div id="tab-shugaba" class="tab">
-<div class="box">
-<h2>🔐 Shugaban Makaranta</h2>
+<div class="box"><h2>🔐 Shugaban Makaranta</h2>
 <input type="password" id="admin-pass" placeholder="Password Shugaba - ASOS96">
 <button onclick="budeAdmin()">Shiga Admin</button>
-<div id="admin-panel" style="display:none;">
-<h3>📸 Canza Hoton Makaranta</h3>
-<input type="file" id="logo-file" accept="image/*" style="display:none;" onchange="canzaLogo(this)">
-<button class="logo-btn" onclick="document.getElementById('logo-file').click()">📸 Zaɓi Sabon Hoton Makaranta Daga Wayarka</button>
-<p id="logo-status" style="text-align:center; color:#9c27b0; font-weight:bold;"></p>
-<hr>
-<h3>⛔ KARE LOKACIN KYUTA - Fitar Da Duk Dalibai</h3>
-<p style="text-align:center;">Idan ka danna wannan, <b>duk Dalibai zasu fita daga Aji</b>. Sai sun sake yin Rajista sun tura Reçu.</p>
-<p id="kyuta-status" style="text-align:center; font-weight:bold; color:#e53935;"></p>
-<button class="btn-kare" onclick="kareKyuta()">⛔ KARE KYUTA - Fitar Da Duk Dalibai Daga Aji</button>
-<button class="btn-bude-kyuta" onclick="budeKyuta()">✅ Bude Kyuta - Koma Kyuta (idan ka yi kuskure)</button>
-<hr>
+<div id="admin-panel" style="display:none">
 <h3>➕ Saka Sabon Malami</h3>
 <input type="text" id="sunan-malami" placeholder="Sunan Malami">
 <input type="text" id="darasin-malami" placeholder="Darasi">
 <input type="text" id="pass-malami" placeholder="Password da zaka bashi - Misali: ali123">
-<button onclick="sakaMalami()" style="background:#ff9800;">Saka Malami</button>
+<button onclick="sakaMalami()" style="background:#ff9800">Saka Malami</button>
 <div id="list-malami"></div>
 <hr>
-<h3>👨‍🎓 Duba Dalibai + Date + Wata + Reçu</h3>
-<p style="text-align:center;">Kowane Dalibi zaka ga: <b>Date da ya yi Rajista, Date da ya biya, Date da Watan sa zai kare</b>.</p>
-<label>Zabi Aji da zaka duba</label>
-<select id="duba-aji" onchange="lodaDalibai()">
-<option value="Duka">Duka Ajujuwa</option>
-<option value="Aji 1">Aji 1 kadai</option>
-<option value="Aji 2">Aji 2 kadai</option>
-<option value="Aji 3">Aji 3 kadai</option>
-<option value="Recu">🧾 Wadanda suka tura Reçu kadai</option>
-<option value="Kare">⛔ Wadanda Watan su ya kare kadai</option>
-</select>
+<h3>👨‍🎓 Duba Dalibai</h3>
+<select id="duba-aji" onchange="lodaDalibai()"><option value="Duka">Duka Ajujuwa</option><option value="Aji 1">Aji 1 kadai</option><option value="Aji 2">Aji 2 kadai</option><option value="Aji 3">Aji 3 kadai</option></select>
 <div id="list-dalibai"></div>
+</div></div>
 </div>
-</div>
-</div>
+
 <div id="tab-rajista" class="tab">
-<div class="box"><h2>💰 Farashinmu</h2><div class="kudi"><b>🎁 WATA GUDA KYUTA: 10 Déc - 10 Janv</b><br><b>Bayan haka: Rajista 2000f | Kudin Wata: 1000f - Kowane Wata</b></div>
+<div class="box"><h2>💰 Farashinmu</h2><div class="kudi"><b>🎁 WATA GUDA KYUTA: 10 Déc - 10 Janv</b><br><b>Bayan haka: Rajista 2000f | Kudin Wata: 1000f</b></div>
 <div class="biya-box">
-<h3 style="text-align:center; margin:0; color:#0B6E2F;">💳 GURIN BIYA - Ka zabi daya daga cikin wadannan</h3>
-<p style="text-align:center; margin:8px 0;">Ka biya <b>1000f</b> ta daya daga cikin wadannan, ka dauki hoton Reçu, ka turo shi a kasa.</p>
-<div class="biya-row"><span>📱 Mynita</span><span class="biya-num">96 55 88 30</span></div>
-<div class="biya-row"><span>📱 Amanta</span><span class="biya-num">96 55 88 30</span></div>
-<div class="biya-row"><span>💛 Wave</span><span class="biya-num">96 55 88 30</span></div>
-<div class="biya-row"><span>🔴 Airtel Money</span><span class="biya-num">96 55 88 30</span></div>
-<div class="biya-row" style="border-left:5px solid #ff9800;"><span>🏪 Stock</span><span class="biya-num">98 92 09 06</span></div>
-<p style="text-align:center; font-weight:bold;">Suna: Oussama Abdoul Moumin<br>Ka biya, ka rubuta Sunanka a Reçu.</p>
-</div>
-</div>
-<div class="box"><h2>📝 Rajista / Sake Rajista Bayan Kyuta</h2>
-<p style="text-align:center; color:#666;">Sabon Dalibi: Cika komai + Reçu (idan ka biya)<br>Tsohon Dalibi: Saka Suna + Waya iri daya da na farko + Sabon Reçu, zaka koma Ajin ka.</p>
+<h3 style="text-align:center;margin:0;color:#0B6E2F">💳 GURIN BIYA</h3>
+<p style="text-align:center">Ka biya <b>1000f</b> ta daya daga cikin wadannan</p>
+<div class="biya-row"><span>📱 Mynita</span><span class="biya-num">98 92 09 06</span></div>
+<div class="biya-row"><span>📱 Amanta</span><span class="biya-num">98 92 09 06</span></div>
+<div class="biya-row"><span>💛 Wave</span><span class="biya-num">98 92 09 06</span></div>
+<div class="biya-row"><span>🔴 Airtel Money</span><span class="biya-num">98 92 09 06</span></div>
+<div class="biya-row" style="border-left:5px solid #ff9800"><span>🏪 Stock / Hannu</span><span class="biya-num">98 92 09 06</span></div>
+<p style="text-align:center;font-weight:bold">Suna: Oussama Abdoul Moumin</p>
+</div></div>
+<div class="box"><h2>📝 Rajista</h2>
 <input type="text" id="suna" placeholder="Cikakken Suna">
 <input type="tel" id="waya" placeholder="Lambar Waya">
 <select id="aji"><option>Aji 1</option><option>Aji 2</option><option>Aji 3</option></select>
 <label>Ta wace hanya ka biya?</label>
-<select id="hanyar-biya">
-<option value="">Ka zabi Hanyar Biya</option>
-<option value="Mynita - 96 55 88 30">Mynita - 96 55 88 30</option>
-<option value="Amanta - 96 55 88 30">Amanta - 96 55 88 30</option>
-<option value="Wave - 96 55 88 30">Wave - 96 55 88 30</option>
-<option value="Airtel Money - 96 55 88 30">Airtel Money - 96 55 88 30</option>
-<option value="Stock - 98 92 09 06">Stock - 98 92 09 06</option>
-<option value="Kyuta">Kyuta - Ban biya ba tukuna</option>
-</select>
-<h3 style="text-align:center;">🧾 Hoton Reçu na Biya</h3>
-<p style="text-align:center; color:#666;">Idan Kyuta ne, ba sai ka saka Reçu ba.<br>Idan ka biya, DOLE ka saka hoton Reçu.</p>
-<input type="file" id="recu-file" accept="image/*" style="display:none;" onchange="zabiRecu(this)">
-<button class="file-btn" onclick="document.getElementById('recu-file').click()">🧾 Zaɓi Hoton Reçu Daga Wayarka</button>
-<p id="recu-status" style="text-align:center; color:#ff9800; font-weight:bold;"></p>
-<img id="recu-preview" style="width:100%; border-radius:10px; display:none;">
-<button onclick="turaRajista()">Tura Rajista / Tura Reçu ✅</button>
-<p id="rajista-status" style="text-align:center; color:green; font-weight:bold;"></p>
+<select id="hanyar-biya"><option value="">Ka zabi Hanyar Biya</option><option>Mynita - 98 92 09 06</option><option>Amanta - 98 92 09 06</option><option>Wave - 98 92 09 06</option><option>Airtel Money - 98 92 09 06</option><option>Stock - 98 92 09 06</option><option>Kyuta - Ban biya ba tukuna</option></select>
+<button onclick="turaRajista()">Tura Rajista ✅</button>
+<p id="rajista-status" style="text-align:center;color:green;font-weight:bold"></p>
 </div>
 </div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, getDocs, doc, updateDoc, setDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyBTdNHHRrPr5oFdXzAWf5E-q1Gl6-1_q-I",
-  authDomain: "abu-soumayya.firebaseapp.com",
-  projectId: "abu-soumayya",
-  storageBucket: "abu-soumayya.firebasestorage.app",
-  messagingSenderId: "1007339785149",
-  appId: "1:1007339785149:web:5394d3874d5abb657aa0d4",
-  measurementId: "G-R0KRH2L5C0"
-};
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const RANAR_KARE_KYUTA = new Date("2027-01-10T23:59:59");
-let ajiYanzu = "Aji 1";
-let malamiYanzu = "";
-let malamaiList = [];
-let recuDataUrl = "";
-let kyutaAnKare = false;
-function formatDate(ts){
-  if(!ts) return "—";
-  let d = new Date(ts);
-  return d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear();
+
+<script>
+function showTab(t){
+  var tabs=document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){tabs[i].classList.remove('active');}
+  document.getElementById('tab-'+t).classList.add('active');
+  window.scrollTo(0,0);
 }
-function kwana30(ts){
-  if(!ts) return 0;
-  let yanzu = Date.now();
-  let ragowar = Math.ceil((ts - yanzu) / (1000*60*60*24));
-  return ragowar;
+function getData(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
+function setData(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function budeAdmin(){
+  var p=document.getElementById('admin-pass').value;
+  if(p!=="ASOS96"){alert("Password ba daidai ba! Ka saka ASOS96");return;}
+  document.getElementById('admin-panel').style.display='block';
+  alert("✅ Barka da zuwa Shugaba!");
+  lodaDalibai(); lodaMalamai();
 }
-async function dubaKyuta(){
-  try{
-    const d = await getDoc(doc(db, "settings", "kyuta"));
-    if(d.exists() && d.data().kare === true){ kyutaAnKare = true; document.getElementById('kyuta-status').innerText = "⛔ KYUTA TA KARE - Duk Dalibai sun fita daga Aji. Sai sun sake Rajista."; document.getElementById('kyuta-info').innerHTML = "<b>⛔ LOKACIN KYUTA YA KARE!</b><br>Dole sai ka biya 1000f, ka Sake Rajista ka tura Reçu. Gurin Biya: Mynita / Amanta / Wave / Airtel Money - <b>96 55 88 30</b> | Stock - <b>98 92 09 06</b>"; }
-    else { kyutaAnKare = false; }
-  }catch(e){}
-}
-dubaKyuta();
-window.zabiAjiReal = (aji)=>{ ajiYanzu = aji; lodaDarasi(); };
-async function lodaLogo(){
-  try{
-    const d = await getDoc(doc(db, "settings", "logo"));
-    if(d.exists() && d.data().url){ document.getElementById('logo-makaranta').src = d.data().url; }
-  }catch(e){}
-}
-lodaLogo();
-window.canzaLogo = (input)=>{
-  let file = input.files[0]; if(!file) return;
-  let st = document.getElementById('logo-status');
-  st.innerText = "Ana shirya hoton... ⏳";
-  let reader = new FileReader();
-  reader.onload = async (e)=>{
-    let img = new Image();
-    img.onload = async ()=>{
-      let canvas = document.createElement('canvas');
-      let max = 500; let w = img.width, h = img.height;
-      if(w > max){ h = h * max / w; w = max; }
-      if(h > max){ w = w * max / h; h = max; }
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      let dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-      try{ await setDoc(doc(db, "settings", "logo"), {url: dataUrl}); document.getElementById('logo-makaranta').src = dataUrl; st.innerText = "✅ An canza Hoton Makaranta!"; }catch(err){ st.innerText = "❌ Bai yi ba, ka sake gwada."; }
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-window.budeAdmin = ()=>{ if(document.getElementById('admin-pass').value!="ASOS96"){ alert("Password ba daidai ba"); return; } document.getElementById('admin-panel').style.display='block'; lodaDalibai(); lodaMalamai(); dubaKyuta(); }
-async function lodaMalamai(){
-  const snap = await getDocs(collection(db, "malamai"));
-  malamaiList = []; let htmlSel=""; let htmlList="";
-  snap.forEach(doc=>{ let d=doc.data(); malamaiList.push(d); htmlSel+=`<option value="${d.suna}">${d.suna} - ${d.darasi||""}</option>`; htmlList+=`<p>✅ ${d.suna} - ${d.darasi||""} | Password: ${d.pass}</p>`; });
-  if(malamaiList.length==0){ htmlSel=`<option value="Malam Oussama">Malam Oussama</option><option value="Malam Ali Djamilu">Malam Ali Djamilu</option>`; }
-  document.getElementById('malami-login-suna').innerHTML = htmlSel;
-  document.getElementById('list-malami').innerHTML = htmlList;
+function lodaMalamai(){
+  var list=getData('malamai');
+  var sel=document.getElementById('malami-login-suna');
+  var html="";
+  if(list.length===0){html='<option value="Malam Oussama">Malam Oussama</option><option value="Malam Ali Djamilu">Malam Ali Djamilu</option>';}
+  else{for(var i=0;i<list.length;i++){html+='<option value="'+list[i].suna+'">'+list[i].suna+' - '+(list[i].darasi||'')+'</option>';}}
+  sel.innerHTML=html;
+  var l=document.getElementById('list-malami'); var h="";
+  for(var i=0;i<list.length;i++){h+='<p>✅ '+list[i].suna+' - '+(list[i].darasi||'')+' | Password: '+list[i].pass+'</p>';}
+  l.innerHTML=h;
 }
 lodaMalamai();
-window.budeMalami = ()=>{
-  let suna = document.getElementById('malami-login-suna').value;
-  let pass = document.getElementById('malami-login-pass').value;
-  let found = malamaiList.find(m=>m.suna==suna && m.pass==pass);
-  if(!found && malamaiList.length>0){ alert("Password ba daidai ba!"); return; }
-  if(!found && malamaiList.length==0 && pass!="ASOS96"){ alert("Gwada ASOS96"); return; }
-  malamiYanzu = suna;
+function sakaMalami(){
+  var n=document.getElementById('sunan-malami').value;
+  var d=document.getElementById('darasin-malami').value;
+  var p=document.getElementById('pass-malami').value;
+  if(!n||!p){alert("Ka sa Suna da Password");return;}
+  var list=getData('malamai'); list.push({suna:n,darasi:d,pass:p}); setData('malamai',list);
+  alert("An saka Malami: "+n); lodaMalamai();
+}
+function budeMalami(){
+  var suna=document.getElementById('malami-login-suna').value;
+  var pass=document.getElementById('malami-login-pass').value;
+  var list=getData('malamai');
+  var found=null; for(var i=0;i<list.length;i++){if(list[i].suna===suna && list[i].pass===pass){found=list[i];}}
+  if(!found && list.length>0){alert("Password ba daidai ba!");return;}
+  if(!found && list.length===0 && pass!=="ASOS96"){alert("Gwada ASOS96");return;}
   document.getElementById('malami-panel').style.display='block';
-  document.getElementById('malami-suna-show').innerText = "Sannu "+suna+"!";
+  document.getElementById('malami-suna-show').innerText="Sannu "+suna+"!";
 }
-window.sakaMalami = async ()=>{
-  let n=document.getElementById('sunan-malami').value;
-  let d=document.getElementById('darasin-malami').value;
-  let p=document.getElementById('pass-malami').value;
-  if(!n||!p) return alert("Ka sa Suna da Password");
-  await addDoc(collection(db, "malamai"), {suna:n, darasi:d, pass:p});
-  alert("An saka Malami: "+n+" | Password: "+p);
-  lodaMalamai();
+function turaRajista(){
+  var suna=document.getElementById('suna').value;
+  var waya=document.getElementById('waya').value;
+  var aji=document.getElementById('aji').value;
+  var h=document.getElementById('hanyar-biya').value;
+  if(!suna||!waya){alert("Cika Suna da Waya");return;}
+  var list=getData('dalibai'); list.push({suna:suna,waya:waya,aji:aji,hanyarBiya:h,tabbatar:true}); setData('dalibai',list);
+  document.getElementById('rajista-status').innerText="✅ An karbi Rajistar ka, "+suna+"! Yanzu ka je Dalibi ka saka Sunanka ka ga Darasi.";
+  window.open("https://wa.me/22796558830?text="+encodeURIComponent("Sabon Rajista: "+suna+" - "+waya+" - "+aji+" - Na biya ta "+h),"_blank");
 }
-window.kareKyuta = async ()=>{
-  if(!confirm("Kana so ka KARE KYUTA? Duk Dalibai zasu fita daga Aji, sai sun sake Rajista sun tura Reçu. Ka tabbata?")) return;
-  await setDoc(doc(db, "settings", "kyuta"), {kare:true, lokaci:Date.now()});
-  kyutaAnKare = true;
-  const snap = await getDocs(collection(db, "dalibai"));
-  for(let docSnap of snap.docs){
-    await updateDoc(doc(db, "dalibai", docSnap.id), {tabbatar:false, biya:false, sakeRajista:true});
-  }
-  alert("⛔ An kare Kyuta! Duk Dalibai sun fita daga Aji. Sai sun sake Rajista sun tura Reçu.");
-  dubaKyuta(); lodaDalibai();
+function lodaDalibai(){
+  var list=getData('dalibai'); var ajiZa=document.getElementById('duba-aji').value;
+  var html=""; var c=0;
+  for(var i=0;i<list.length;i++){var d=list[i]; if(ajiZa!=="Duka" && d.aji!==ajiZa) continue; c++;
+  html+='<div class="dalibi-row"><b>'+d.suna+'</b><br>📱 '+d.waya+' • '+d.aji+'<br>💳 '+ (d.hanyarBiya||'') +'<br><button onclick="gogeDalibi('+i+')" style="background:#666;padding:10px;font-size:14px">🗑️ Goge</button></div>';}
+  if(c===0) html='<p style="text-align:center">Babu dalibi tukuna.</p>';
+  document.getElementById('list-dalibai').innerHTML=html;
 }
-window.budeKyuta = async ()=>{
-  if(!confirm("Kana so ka BUDE Kyuta?")) return;
-  await setDoc(doc(db, "settings", "kyuta"), {kare:false});
-  kyutaAnKare = false;
-  document.getElementById('kyuta-status').innerText = "✅ An bude Kyuta.";
-  alert("✅ An bude Kyuta.");
+function gogeDalibi(i){var list=getData('dalibai'); list.splice(i,1); setData('dalibai',list); lodaDalibai();}
+var ajiYanzu="Aji 1";
+function zabiAji(aji,btn){ajiYanzu=aji; lodaDarasi();}
+function turaDarasi(){
+  var take=document.getElementById('m-take').value;
+  if(!take){alert("Ka sa Take");return;}
+  var list=getData('darussa'); list.push({aji:document.getElementById('m-aji').value,take:take,type:document.getElementById('m-type').value,rubutu:document.getElementById('m-rubutu').value,link:document.getElementById('m-link').value});
+  setData('darussa',list); document.getElementById('status').innerText="✅ An tura darasi!"; lodaDarasi();
 }
-window.zabiRecu = (input)=>{
-  let file = input.files[0]; if(!file) return;
-  let st = document.getElementById('recu-status');
-  st.innerText = "Ana shirya hoton Reçu... ⏳";
-  let reader = new FileReader();
-  reader.onload = (e)=>{
-    let img = new Image();
-    img.onload = ()=>{
-      let canvas = document.createElement('canvas');
-      let max = 700; let w = img.width, h = img.height;
-      if(w > max){ h = h * max / w; w = max; }
-      if(h > max){ w = w * max / h; h = max; }
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      recuDataUrl = canvas.toDataURL('image/jpeg', 0.7);
-      document.getElementById('recu-preview').src = recuDataUrl;
-      document.getElementById('recu-preview').style.display='block';
-      st.innerText = "✅ An shirya Hoton Reçu! Yanzu ka danna Tura Rajista.";
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
+function lodaDarasi(){
+  var list=getData('darussa'); var html="";
+  for(var i=0;i<list.length;i++){var d=list[i]; if(d.aji!==ajiYanzu) continue;
+  html+='<div class="darasi"><b>'+d.take+'</b> <small>('+d.aji+' • '+(d.type||'')+')</small><p>'+(d.rubutu||'')+'</p>'+(d.link?'<a href="'+d.link+'" target="_blank">🔗 Bude Darasi</a>':'')+'</div>';}
+  if(!html) html='<p style="text-align:center">Babu karatu a wannan Aji tukuna.</p>';
+  document.getElementById('list-darasi').innerHTML=html;
 }
-window.turaRajista = async ()=>{
-  let suna=document.getElementById('suna').value, waya=document.getElementById('waya').value, aji=document.getElementById('aji').value;
-  let hanyarBiya=document.getElementById('hanyar-biya').value;
-  if(!suna||!waya) return alert("Cika Suna da Waya");
-  let yanzu = new Date();
-  let kyutaYaKareYanzu = kyutaAnKare || (yanzu > RANAR_KARE_KYUTA);
-  if(kyutaYaKareYanzu && !recuDataUrl){
-    return alert("⛔ Lokacin Kyuta ya kare! Dole sai ka biya 1000f ta Mynita / Amanta / Wave / Airtel Money - 96 55 88 30 ko Stock - 98 92 09 06, ka saka hoton Reçu sannan ka tura.");
-  }
-  const snap = await getDocs(collection(db, "dalibai"));
-  let foundId = null; let foundData = null;
-  snap.forEach(doc=>{ let d=doc.data(); if(d.waya.trim()==waya.trim()){ foundId = doc.id; foundData = d; } });
-  if(foundId){
-    await updateDoc(doc(db, "dalibai", foundId), {suna:suna, aji:aji, recu: recuDataUrl || "", hanyarBiya:hanyarBiya, biya:false, tabbatar:false, dakatar:false, lokaci:Date.now(), sakeRajista:true, rajistaDate: foundData.rajistaDate || foundData.lokaci || Date.now()});
-    document.getElementById('rajista-status').innerText = "✅ An karbi Sake Rajistar ka, "+suna+"! Ka tura Reçu ta "+hanyarBiya+", jira Shugaba ya gani ya tabbatar da kai.";
-  } else {
-    await addDoc(collection(db, "dalibai"), {suna:suna, w
+lodaDarasi();
+function dubaDalibi(){
+  var suna=document.getElementById('dalibi-suna-check').value;
+  if(!suna){alert("Ka saka Sunanka");return;}
+  var list=getData('dalibai'); var found=null;
+  for(var i=0;i<list.length;i++){if(list[i].suna.toLowerCase()===suna.toLowerCase()){found=list[i];}}
+  if(!found){document.getElementById('dalibi-status').innerText="❌ Ba a samu Rajistar ka ba. Ka yi Rajista da farko.";return;}
+  document.getElementById('dalibi-status').innerText="✅ Barka da zuwa "+found.suna+"! Aji: "+found.aji;
+  document.getElementById('darasi-area').style.display='block'; ajiYanzu=found.aji; lodaDarasi();
+}
+</script>
+</body>
+                                                                                                        </html>
