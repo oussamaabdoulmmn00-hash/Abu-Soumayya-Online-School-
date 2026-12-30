@@ -1,0 +1,17 @@
+{
+  "name": "Abu Soumayya Online School",
+  "short_name": "Abu Soumayya",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a5c2e",
+  "icons": [
+    {
+      "src": "logo.png.logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
